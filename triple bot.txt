@@ -1,0 +1,55 @@
+import time
+
+def get_triple_input():
+    """ภารกิจที่ 1: รับข้อมูล 3 ชิ้นจากผู้ใช้"""
+    print("--- ภารกิจที่ 1: รับข้อมูล 3 ชิ้น ---")
+    items = []
+    for i in range(1, 4): # ทำซ้ำ 3 ครั้ง
+        item = input(f"ป้อนชื่อสิ่งของ/คำศัพท์ ชิ้นที่ {i}: ")
+        items.append(item)
+    print(f"✅ รับข้อมูลครบถ้วน: {items}")
+    return items
+
+def process_triple_data(data_list):
+    """ภารกิจที่ 2: ประมวลผลข้อมูล (สร้าง Triple Code)"""
+    print("\n--- ภารกิจที่ 2: ประมวลผลข้อมูล ---")
+    if not data_list:
+        return "ไม่มีข้อมูลให้ประมวลผล"
+    
+    # ตัวอย่างการประมวลผล: สร้างรหัสจากการนำตัวอักษรแรก 3 ตัวมาต่อกัน
+    triple_code = ""
+    for item in data_list:
+        # นำตัวอักษรแรกของแต่ละคำมาใช้
+        triple_code += item[0].upper() if item else 'X'
+    
+    # ตัวอย่างการประมวลผลที่สอง: นำข้อมูลทั้งหมดมาต่อกันโดยมี " | " คั่น
+    processed_list = " | ".join(data_list)
+    
+    print(f"🛠️ สร้าง Triple Code: {triple_code}")
+    print(f"🛠️ รายการที่ประมวลผล: {processed_list}")
+    return triple_code, processed_list
+
+def run_triple_bot():
+    """ฟังก์ชันหลักสำหรับรันบอท"""
+    print("🚀 เริ่มการทำงานของ Triple Bot!")
+    
+    # 1. รับข้อมูล
+    user_items = get_triple_input()
+    
+    # 2. ประมวลผล
+    if user_items:
+        triple_code, processed_list = process_triple_data(user_items)
+        
+        # 3. แสดงผล
+        print("\n--- ภารกิจที่ 3: แสดงผลลัพธ์ ---")
+        print(f"✨ **สรุปผลลัพธ์ของ Triple Bot** ✨")
+        print(f"**รายการเดิม:** {user_items}")
+        print(f"**รายการที่ต่อกัน:** {processed_list}")
+        print(f"**Triple Code ที่สร้าง:** {triple_code}")
+        print("🤖 Triple Bot ทำงานเสร็จสมบูรณ์แล้ว!")
+    else:
+        print("🛑 ไม่สามารถทำงานต่อได้เนื่องจากไม่มีข้อมูล")
+
+# เริ่มต้นโปรแกรม
+if __name__ == "__main__":
+    run_triple_bot()
